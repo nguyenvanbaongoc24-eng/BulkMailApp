@@ -410,6 +410,8 @@ function toggleAuthMode() {
     
     const isRegister = fields.classList.contains('hidden');
     fields.classList.toggle('hidden', !isRegister);
+    const resetBtn = document.getElementById('auth-reset-btn');
+    if (resetBtn) resetBtn.style.display = isRegister ? 'none' : '';
     
     title.innerText = isRegister ? '\u0110\u0103ng k\u00fd t\u00e0i kho\u1ea3n m\u1edbi' : '\u0110\u0103ng nh\u1eadp \u0111\u1ec3 ti\u1ebfp t\u1ee5c qu\u1ea3n l\u00fd chi\u1ebfn d\u1ecbch';
     const btnText = submitBtn.querySelector('.btn-text');

@@ -353,6 +353,19 @@ header.header {
     gap: 14px !important;
 }
 
+body.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card,
+.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+}
+body.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card:hover,
+.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card:hover {
+    background: #FAFBFC !important;
+    border-color: rgba(0, 0, 0, 0.12) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+}
+
 .grid.grid-cols-1.md\:grid-cols-4 .w-12.h-12 {
     width: 44px !important;
     height: 44px !important;
@@ -1445,6 +1458,7 @@ body.light-mode {
 }
 
 .light-mode .crm-row,
+.light-mode #ca2-crm-list > div,
 .light-mode #campaign-list > div,
 .light-mode #campaign-list-all > div {
     background: #FFFFFF !important;
@@ -1454,6 +1468,7 @@ body.light-mode {
     backdrop-filter: none !important;
 }
 .light-mode .crm-row:hover,
+.light-mode #ca2-crm-list > div:hover,
 .light-mode #campaign-list > div:hover,
 .light-mode #campaign-list-all > div:hover {
     background: #F9FAFB !important;
@@ -2023,3 +2038,229 @@ tbody tr {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ==========================================================
+   24. AUTOFILL FIXES — Prevent Chrome white box / unreadable text
+   ========================================================== */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #181c2e inset !important;
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #ffffff !important;
+    border-radius: inherit !important;
+    transition: background-color 5000s ease-in-out 0s !important;
+}
+
+#auth-screen input:-webkit-autofill,
+#auth-screen input:-webkit-autofill:hover, 
+#auth-screen input:-webkit-autofill:focus, 
+#auth-screen input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #1c2035 inset !important;
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #ffffff !important;
+    border-radius: 16px !important;
+}
+
+body.light-mode input:-webkit-autofill,
+body.light-mode input:-webkit-autofill:hover, 
+body.light-mode input:-webkit-autofill:focus, 
+body.light-mode input:-webkit-autofill:active,
+.light-mode input:-webkit-autofill,
+.light-mode input:-webkit-autofill:hover, 
+.light-mode input:-webkit-autofill:focus, 
+.light-mode input:-webkit-autofill:active,
+body.light-mode #auth-screen input:-webkit-autofill,
+body.light-mode #auth-screen input:-webkit-autofill:hover, 
+body.light-mode #auth-screen input:-webkit-autofill:focus, 
+body.light-mode #auth-screen input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+    -webkit-text-fill-color: #0f172a !important;
+    caret-color: #0f172a !important;
+    border-radius: inherit !important;
+    transition: background-color 5000s ease-in-out 0s !important;
+}
+
+/* ==========================================================
+   25. LIGHT MODE SYNC & HIGH-SPECIFICITY OVERRIDES
+   ========================================================== */
+/* CRM Overview 4 cards on Dashboard */
+body.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card,
+.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card:hover,
+.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card:hover {
+    background: #FAFBFC !important;
+    border-color: rgba(0, 0, 0, 0.12) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+}
+
+body.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card .uppercase-label,
+.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card .uppercase-label {
+    color: #64748B !important;
+    font-weight: 700 !important;
+}
+
+/* Light mode icon badges inside the 4 cards */
+body.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card .bg-red-500\/20,
+.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card .bg-red-500\/20 {
+    background: #FEE2E2 !important;
+    color: #DC2626 !important;
+}
+body.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card .bg-orange-500\/20,
+.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card .bg-orange-500\/20 {
+    background: #FFEDD5 !important;
+    color: #EA580C !important;
+}
+body.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card .bg-yellow-500\/20,
+.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card .bg-yellow-500\/20 {
+    background: #FEF3C7 !important;
+    color: #D97706 !important;
+}
+body.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card .bg-blue-500\/20,
+.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card .bg-blue-500\/20 {
+    background: #DBEAFE !important;
+    color: #2563EB !important;
+}
+
+/* Light mode arrow indicators inside the 4 cards */
+body.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card .text-red-400,
+.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card .text-red-400 { color: #DC2626 !important; opacity: 1 !important; }
+body.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card .text-orange-400,
+.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card .text-orange-400 { color: #EA580C !important; opacity: 1 !important; }
+body.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card .text-yellow-400,
+.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card .text-yellow-400 { color: #D97706 !important; opacity: 1 !important; }
+body.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card .text-blue-400,
+.light-mode .grid.grid-cols-1.md\:grid-cols-4 > .card .text-blue-400 { color: #2563EB !important; opacity: 1 !important; }
+
+/* Dashboard Recent Campaigns section in Light Mode */
+body.light-mode .card.section > div:first-child,
+.light-mode .card.section > div:first-child {
+    background: #F9FAFB !important;
+    border-bottom: 1px solid #E5E7EB !important;
+}
+body.light-mode .card.section > div:first-child h3,
+.light-mode .card.section > div:first-child h3 {
+    color: #0F172A !important;
+}
+
+/* Campaign items and progress bar in Light Mode */
+body.light-mode #campaign-list > div,
+body.light-mode #campaign-list-all > div,
+.light-mode #campaign-list > div,
+.light-mode #campaign-list-all > div {
+    background: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+}
+body.light-mode #campaign-list > div:hover,
+body.light-mode #campaign-list-all > div:hover,
+.light-mode #campaign-list > div:hover,
+.light-mode #campaign-list-all > div:hover {
+    background: #F9FAFB !important;
+    border-color: #D1D5DB !important;
+}
+body.light-mode #campaign-list h4,
+body.light-mode #campaign-list-all h4,
+.light-mode #campaign-list h4,
+.light-mode #campaign-list-all h4 {
+    color: #0F172A !important;
+}
+body.light-mode #campaign-list .bg-black\/40,
+body.light-mode #campaign-list-all .bg-black\/40,
+.light-mode #campaign-list .bg-black\/40,
+.light-mode #campaign-list-all .bg-black\/40 {
+    background-color: #E2E8F0 !important;
+}
+body.light-mode #campaign-list .border-white\/5,
+body.light-mode #campaign-list-all .border-white\/5,
+.light-mode #campaign-list .border-white\/5,
+.light-mode #campaign-list-all .border-white\/5 {
+    border-color: #E5E7EB !important;
+}
+
+/* CRM Table List in Light Mode */
+body.light-mode #ca2-crm-list > div,
+.light-mode #ca2-crm-list > div {
+    background: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+}
+body.light-mode #ca2-crm-list > div:hover,
+.light-mode #ca2-crm-list > div:hover {
+    background: #F9FAFB !important;
+    border-color: #D1D5DB !important;
+}
+body.light-mode #ca2-crm-list .text-white,
+.light-mode #ca2-crm-list .text-white {
+    color: #0F172A !important;
+}
+
+/* Settings IOS Glass Cards in Light Mode */
+body.light-mode .ios-glass-card,
+.light-mode .ios-glass-card {
+    background: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.04) !important;
+}
+body.light-mode .ios-glass-card:hover,
+.light-mode .ios-glass-card:hover {
+    background: #FAFBFC !important;
+    border-color: #D1D5DB !important;
+}
+body.light-mode .ios-glass-card .text-white,
+.light-mode .ios-glass-card .text-white {
+    color: #0F172A !important;
+}
+
+/* Auth Screen in Light Mode */
+body.light-mode #auth-screen,
+.light-mode #auth-screen {
+    background: #F0F2F5 !important;
+}
+body.light-mode #auth-screen .auth-card,
+.light-mode #auth-screen .auth-card {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.08) !important;
+}
+body.light-mode #auth-screen h1 .text-white,
+.light-mode #auth-screen h1 .text-white {
+    color: #0F172A !important;
+}
+body.light-mode #auth-screen input,
+.light-mode #auth-screen input {
+    background: #F8FAFC !important;
+    border: 1px solid #D1D5DB !important;
+    color: #0F172A !important;
+}
+body.light-mode #auth-screen input:focus,
+.light-mode #auth-screen input:focus {
+    background: #FFFFFF !important;
+    border-color: #EA580C !important;
+    box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.15) !important;
+}
+body.light-mode #auth-screen .uppercase-label,
+.light-mode #auth-screen .uppercase-label {
+    color: #475569 !important;
+}
+body.light-mode #auth-screen #auth-subtitle,
+body.light-mode #auth-screen #auth-switch-text,
+.light-mode #auth-screen #auth-subtitle,
+.light-mode #auth-screen #auth-switch-text {
+    color: #64748B !important;
+}
+body.light-mode #auth-screen #auth-reset-btn,
+.light-mode #auth-screen #auth-reset-btn {
+    color: #64748B !important;
+}
+body.light-mode #auth-screen #auth-reset-btn:hover,
+.light-mode #auth-screen #auth-reset-btn:hover {
+    color: #EA580C !important;
+}
+

@@ -313,10 +313,12 @@
         const emailInput = document.getElementById('auth-email');
         const passwordInput = document.getElementById('auth-password');
         const recoveryWrap = ensureRecoveryField()?.closest('#auth-recovery-confirm-wrap');
+        const resetBtn = document.getElementById('auth-reset-btn');
 
         if (enabled) {
             window.__authRecovery = getRecoveryPayloadFromUrl();
             if (registerFields) registerFields.classList.add('hidden');
+            if (resetBtn) resetBtn.style.display = 'none';
             if (subtitle) subtitle.innerText = 'Đặt mật khẩu mới để tiếp tục vào hệ thống';
             if (submitBtn) submitBtn.innerText = 'Cập nhật mật khẩu';
             if (switchText) switchText.innerText = 'Link reset hợp lệ trong thời gian ngắn.';
@@ -341,6 +343,7 @@
             if (recoveryWrap) recoveryWrap.classList.remove('hidden');
         } else {
             window.__authRecovery = null;
+            if (resetBtn) resetBtn.style.display = '';
             if (subtitle) subtitle.innerText = 'Đăng nhập để tiếp tục quản lý chiến dịch';
             if (submitBtn) submitBtn.innerText = 'Đăng nhập ngay';
             if (switchText) switchText.innerText = 'Chưa có tài khoản?';
@@ -533,15 +536,8 @@
             });
         });
 
-        if (authActions && !document.getElementById('auth-reset-btn')) {
-            const resetWrap = document.createElement('div');
-            resetWrap.className = 'text-center -mt-2';
-            resetWrap.innerHTML = '<button id="auth-reset-btn" type="button" class="text-xs font-bold text-gray-400 hover:text-orange-400 transition-colors">Quên mật khẩu?</button>';
-            authActions.insertAdjacentElement('afterend', resetWrap);
-
-            const resetBtn = document.getElementById('auth-reset-btn');
-            resetBtn?.addEventListener('click', requestPasswordReset);
-        }
+        const resetBtn = document.getElementById('auth-reset-btn');
+        resetBtn?.addEventListener('click', requestPasswordReset);
 
         if (submitBtn) {
             submitBtn.onclick = (e) => {
