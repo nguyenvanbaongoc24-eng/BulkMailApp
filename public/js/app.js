@@ -1705,19 +1705,47 @@ async function createCampaignFromCA2CRM() {
 // --- Import Logic ---
 let pendingImportMode = 'append';
 
+function getOrCreateCRMImportInput() {
+    let input = document.getElementById('crm-import-file');
+    if (!input) {
+        input = document.createElement('input');
+        input.type = 'file';
+        input.id = 'crm-import-file';
+        input.accept = '.xlsx,.xls,.csv';
+        input.style.display = 'none';
+        input.onchange = handleFileSelect;
+        document.body.appendChild(input);
+    }
+    return input;
+}
+
 function openCRMImportModal() {
-    document.getElementById('modal-crm-import').classList.remove('hidden');
+    const modal = document.getElementById('modal-crm-import');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    modal.style.display = 'flex';
 }
 
 function closeCRMImportModal() {
-    document.getElementById('modal-crm-import').classList.add('hidden');
-    document.getElementById('crm-import-file').value = '';
+    const modal = document.getElementById('modal-crm-import');
+    if (modal) {
+        modal.classList.add('hidden');
+        modal.style.display = 'none';
+    }
+    const fileInput = document.getElementById('crm-import-file');
+    if (fileInput) fileInput.value = '';
 }
 
 async function handleCRMImportAction(mode) {
+    if (mode === 'overwrite') {
+        if (!confirm('Bạn có chắc muốn XÓA toàn bộ dữ liệu khách hàng hiện tại và ghi đè bằng file Excel mới?')) {
+            return;
+        }
+    }
     pendingImportMode = mode;
-    // Trigger file selection AFTER mode is chosen
-    document.getElementById('crm-import-file').click();
+    const fileInput = getOrCreateCRMImportInput();
+    fileInput.value = '';
+    fileInput.click();
 }
 
 // Fixed: This is triggered after file selection
@@ -1728,35 +1756,45 @@ async function handleFileSelect(event) {
     try {
         const reader = new FileReader();
         reader.onload = async (e) => {
-            const data = new Uint8Array(e.target.result);
-            const workbook = XLSX.read(data, { type: 'array' });
-            const sheet = workbook.Sheets[workbook.SheetNames[0]];
-            const json = XLSX.utils.sheet_to_json(sheet);
-            
-            if (json.length === 0) {
-                alert('File không có dữ liệu');
-                return;
-            }
+            try {
+                const data = new Uint8Array(e.target.result);
+                const workbook = XLSX.read(data, { type: 'array' });
+                const sheet = workbook.Sheets[workbook.SheetNames[0]];
+                const json = XLSX.utils.sheet_to_json(sheet, { defval: '' });
 
-            // Directly send to server since we already have the mode
-            const res = await authedFetch('/api/ca2-crm/import', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ data: json, mode: pendingImportMode })
-            });
+                if (json.length === 0) {
+                    alert('File không có dữ liệu');
+                    return;
+                }
 
-            if (res.ok) {
-                alert('Nhập dữ liệu thành công!');
-                closeCRMImportModal();
-                loadCA2CRMData();
-            } else {
-                const err = await res.json();
-                alert('Lỗi: ' + (err.error || 'Server error'));
+                // Directly send to server since we already have the mode
+                const res = await authedFetch('/api/ca2-crm/import', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ data: json, mode: pendingImportMode })
+                });
+
+                const result = await res.json().catch(() => ({}));
+                if (res.ok) {
+                    alert(`Nhập dữ liệu thành công! Đã nhập ${result.count || json.length} khách hàng.`);
+                    closeCRMImportModal();
+                    loadCA2CRMData();
+                } else {
+                    alert('Lỗi: ' + (result.error || 'Server error'));
+                }
+            } catch (innerErr) {
+                console.error('[CRM IMPORT] Parse/Upload error:', innerErr);
+                alert('Lỗi xử lý file Excel: ' + innerErr.message);
             }
         };
         reader.readAsArrayBuffer(file);
-    } catch (e) { alert('Lỗi xử lý file'); }
+    } catch (e) { alert('Lỗi xử lý file: ' + e.message); }
 }
+
+window.openCRMImportModal = openCRMImportModal;
+window.closeCRMImportModal = closeCRMImportModal;
+window.handleCRMImportAction = handleCRMImportAction;
+window.handleFileSelect = handleFileSelect;
 
 function downloadCRMTemplate() {
     // Columns from the user's screenshot

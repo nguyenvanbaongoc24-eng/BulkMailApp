@@ -1832,42 +1832,40 @@ app.post('/api/ca2-crm/import', authenticate, async (req, res) => {
             return 'unpaid';
         };
 
-        // Map and deduplicate by MST to avoid "ON CONFLICT" errors in single batch
-        const uniqueDataMap = new Map();
+        // Map rows (supporting both template headers and exported CA2 CRM Excel headers)
+        const mappedData = [];
         rawData.forEach(row => {
             const getVal = (keys) => {
                 const foundKey = Object.keys(row).find(k => keys.some(target => k.trim().toLowerCase() === target.toLowerCase()));
                 return foundKey ? String(row[foundKey]).trim() : '';
             };
 
-            const mst = getVal(['MST', 'mã số thuế', 'Tax Code']);
+            const mst = getVal(['MST', 'Mã số thuế', 'Tax Code', 'mst']);
             if (!mst) return;
 
-            const sDate = parseExcelDate(getVal(['Ngày', 'Ngày bắt đầu', 'Start Date']));
-            const dur = getVal(['Thời hạn', 'Gói', 'Duration']);
-            const expDate = parseExcelDate(getVal(['Ngày hết hạn', 'Hạn GCN', 'Hạn dùng', 'Hạn sử dụng', 'Expiry', 'Expired Date', 'Expired']));
-            
+            const sDate = parseExcelDate(getVal(['Ngày', 'Ngày cấp', 'Ngày bắt đầu', 'Start Date', 'start_date']));
+            const dur = getVal(['Thời hạn', 'Thời hạn/Số lượng', 'Gói', 'Duration', 'duration', 'package_name']);
+            const expDate = parseExcelDate(getVal(['Ngày hết hạn', 'Hạn GCN', 'Hạn dùng', 'Hạn sử dụng', 'Expiry', 'Expired Date', 'Expired', 'expired_date']));
+
             const item = {
                 user_id: req.user.id,
                 mst: mst,
-                company_name: getVal(['Tên DN', 'Công ty', 'TenCongTy', 'company_name']),
-                email: getVal(['Email đăng ký', 'Email', 'Địa chỉ email']),
-                phone: getVal(['điện thoại D', 'Phone', 'Số điện thoại', 'SĐT']),
-                service_type: getVal(['Dịch vụ', 'Loại dịch vụ', 'Service']),
+                company_name: getVal(['Tên DN', 'Tên công ty', 'Tên doanh nghiệp', 'Công ty', 'Khách hàng', 'TenCongTy', 'company_name']),
+                email: getVal(['Email đăng ký', 'Email', 'Địa chỉ email', 'email']),
+                phone: getVal(['điện thoại D', 'Số điện thoại', 'Điện thoại', 'SĐT', 'Phone', 'phone']),
+                service_type: getVal(['Dịch vụ', 'Loại dịch vụ', 'Service', 'service_type']),
+                package_name: dur || null,
                 start_date: sDate,
                 duration: dur,
                 expired_date: expDate || calculateExpirationDate(sDate, dur),
-                payment_status: normalizePaymentStatus(getVal(['Thanh toán', 'Payment', 'Trạng thái', 'Payment Status'])),
-                notes: getVal(['Chi cục Thuế', 'Ghi chú', 'Notes'])
+                payment_status: normalizePaymentStatus(getVal(['Tình trạng thanh toán', 'Thanh toán', 'Payment', 'Trạng thái', 'Payment Status', 'payment_status'])),
+                notes: getVal(['Chi cục Thuế', 'Ghi chú', 'Notes', 'notes'])
             };
 
             if (item.company_name) {
-                const uniqueKey = `${item.mst}_${item.service_type || 'default'}`;
-                uniqueDataMap.set(uniqueKey, item);
+                mappedData.push(item);
             }
         });
-
-        const mappedData = Array.from(uniqueDataMap.values());
 
         if (mappedData.length === 0) throw new Error('Không có dữ liệu hợp lệ (Thiếu MST hoặc Tên công ty)');
 

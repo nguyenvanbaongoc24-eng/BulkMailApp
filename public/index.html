@@ -1262,7 +1262,7 @@
                         <p class="page-subtitle">Theo dõi trạng thái hợp đồng và dịch vụ chuyên nghiệp</p>
                     </div>
                     <div class="flex gap-4">
-                        <button onclick="openCRMImportModal()" class="btn-secondary flex items-center gap-4">
+                        <button type="button" id="btn-import-crm-main" onclick="openCRMImportModal()" class="btn-secondary flex items-center gap-4 relative z-[100] cursor-pointer" style="pointer-events: auto !important;">
                             <i class="fas fa-file-import"></i> Nhập dữ liệu
                         </button>
                         <button id="btn-add-crm-main" onclick="openAddCRMModal()" class="bg-orange-gradient px-6 py-3 rounded-2xl text-white font-bold shadow-lg shadow-orange-900/20 active:scale-95 transition-all relative z-[100]" style="pointer-events: auto !important;">
@@ -2839,6 +2839,7 @@
                     </button>
                 </div>
                 <p class="text-center text-[10px] text-gray-600 font-bold italic">Vui lòng cân nhắc trước khi chọn ghi đè dữ liệu!</p>
+                <input type="file" id="crm-import-file" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleFileSelect(event)">
             </div>
         </div>
     </div>
