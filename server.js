@@ -398,17 +398,41 @@ app.post('/api/register', async (req, res) => {
 
 app.post('/api/login', async (req, res) => {
     try {
-        const { email, password } = req.body;
+        const email = String(req.body?.email || '').trim();
+        const password = String(req.body?.password || '');
+
+        if (!email || !password) {
+            return res.status(400).json({ error: 'Vui lòng nhập đầy đủ email và mật khẩu.' });
+        }
+
         const { data, error } = await anonClient.auth.signInWithPassword({ email, password });
         if (error) {
-            if (error.message.includes('Email not confirmed')) {
+            const msg = error.message || '';
+            const isNetworkError =
+                error.status === 0 ||
+                error.name === 'AuthRetryableFetchError' ||
+                msg.toLowerCase().includes('fetch failed') ||
+                msg.toLowerCase().includes('enotfound');
+
+            if (isNetworkError) {
+                console.error('[LOGIN] Supabase connection error:', error);
+                return res.status(503).json({
+                    error: 'Không thể kết nối tới Supabase (project có thể đang bị tạm dừng / Paused). Vui lòng vào Supabase Dashboard để khôi phục project.'
+                });
+            }
+            if (msg.includes('Email not confirmed')) {
                 return res.status(400).json({ error: 'Vui lòng kiểm tra email và nhấp vào link xác nhận trước khi đăng nhập.' });
             }
-            return res.status(400).json({ error: 'Email hoặc mật khẩu không chính xác.' });
+            if (msg.toLowerCase().includes('invalid login credentials')) {
+                return res.status(400).json({ error: 'Email hoặc mật khẩu không chính xác.' });
+            }
+            console.error('[LOGIN] Auth error:', error);
+            return res.status(error.status || 400).json({ error: msg || 'Không thể đăng nhập.' });
         }
         res.json({ token: data.session.access_token, user: data.user });
     } catch (err) {
-         res.status(500).json({ error: err.message });
+        console.error('[LOGIN] Unexpected error:', err);
+        res.status(500).json({ error: err.message });
     }
 });
 
